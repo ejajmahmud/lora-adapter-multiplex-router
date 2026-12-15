@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lora-adapter-multiplex-router"
+version = "0.1.0"
+description = "Schedules multi-tenant LoRA adapter inference requests into adapter-affinity micro-batches to minimize adapter swap overhead while respecting per-request deadline SLOs"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+lora-adapter-multiplex-router = "lora_adapter_multiplex_router.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["lora_adapter_multiplex_router*"]
